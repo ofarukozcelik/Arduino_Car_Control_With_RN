@@ -1,97 +1,55 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Arduino Bluetooth Controlled Car - React Native App
 
-# Getting Started
+This React Native application allows wireless control of an Arduino-based model car via Bluetooth (HC-06 module). The app communicates with the car to control movement directions and special features like headlights, neon lights, and horn. You can also find the [Arduino codes](./arduino/arduinoCar.ino) of the application in the attachment.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚗 Features
 
-## Step 1: Start Metro
+- 📡 Bluetooth connection with HC-06 module
+- 🕹️ Custom-built virtual joystick for movement
+  - Forward / Backward / Left / Right / Diagonal directions
+- 💡 Headlight toggle
+- 💡 Neon light toggle
+- 🔊 Horn control
+- 📱 Responsive UI with smooth animations
+- 🔌 Manual and automatic Bluetooth reconnect support
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🔧 Technologies & Libraries Used
+🧠 Core Technologies
+React Native 0.80.1 — Mobile app development framework.
+React 19.1.0 — JavaScript library for building UI components.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+📡 Communication
+react-native-bluetooth-classic ^1.73.0-rc.14 — For serial communication over Bluetooth Classic (HC-06 module).
 
-```sh
-# Using npm
-npm start
+🎮 Control & Input
+react-native-virtual-joystick ^0.1.9 — For creating the virtual joystick interface (customized in the project).
+react-native-gesture-handler ^2.27.2 — Handles gesture-based interactions.
+react-native-reanimated ^3.19.0 — Enables performant animations and gesture-based UI.
 
-# OR using Yarn
-yarn start
-```
+🧩 Navigation
+@react-navigation/native ^7.1.14 — For managing navigation and screens.
+@react-navigation/native-stack ^7.3.21 — Native stack navigator for better performance.
 
-## Step 2: Build and run your app
+💡 UI Enhancements
+react-native-safe-area-context ^5.5.2 — Handles safe areas for different devices.
+react-native-svg ^15.12.0 — Used to render scalable vector graphics (SVGs).
+@react-native/new-app-screen 0.80.1 — Default screen layout for new React Native apps.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🎮 Custom Virtual Joystick
 
-### Android
+Although we initially tested third-party joystick packages, the final implementation uses a custom-built joystick component for more flexibility and smoother control.
 
-```sh
-# Using npm
-npm run android
+## 🔌 Bluetooth Communication
 
-# OR using Yarn
-yarn android
-```
+The app connects to the **HC-06 Bluetooth module**, which communicates with the Arduino-based vehicle to:
+- Send directional commands
+- Trigger lights and horn
+- Handle disconnections/reconnects
 
-### iOS
+## App Photo:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+![*AppPhoto*](./src/assets/ArduinoCar.jpg)
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## App Video:
 
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+![*AppGif*](./src/assets/ArduinoCar.gif)
